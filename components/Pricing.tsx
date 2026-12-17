@@ -1,4 +1,4 @@
-import { Check } from "@phosphor-icons/react/ssr";
+import { Check, Minus } from "@phosphor-icons/react/ssr";
 import { demoHref } from "@/lib/site";
 import { PrimaryButton, SecondaryButton } from "./Buttons";
 import { Reveal } from "./Reveal";
@@ -15,6 +15,15 @@ type Plan = {
 };
 
 const plans: Plan[] = [
+  {
+    name: "Free",
+    tagline: "Micro-Team Essentials",
+    bestFor: "Micro-teams & trial runs",
+    price: "₱0",
+    priceNote: "/ mo (forever), up to 10 employees",
+    extra: "Not available (upgrade to Starter)",
+    cta: "Book a demo",
+  },
   {
     name: "Starter",
     tagline: "Core Payroll & Timekeeping",
@@ -45,21 +54,33 @@ const plans: Plan[] = [
   },
 ];
 
-/** The limits table, one value per plan in the order Starter, Growth, Enterprise. */
-const limits: { label: string; values: [string, string, string] }[] = [
-  { label: "Monthly price", values: ["₱3,499 / mo (up to 25 employees)", "₱6,599 / mo (up to 120 employees)", "Custom (starts at ₱14,999 / mo)"] },
-  { label: "Additional employee", values: ["₱75 / employee / mo", "₱60 / employee / mo", "Volume-discounted (from ₱45 / mo)"] },
-  { label: "Max active employees", values: ["Up to 60", "Up to 400", "Unlimited"] },
-  { label: "Companies", values: ["1 company", "Up to 3 companies", "Unlimited"] },
-  { label: "Admin / staff users", values: ["Up to 5 users", "Up to 12 users", "Unlimited"] },
-  { label: "Roles & permissions", values: ["Default roles (Admin, HR, Timekeeper)", "Custom roles + per-user overrides", "Custom roles + per-user overrides"] },
-  { label: "Pay classes / schedules", values: ["Up to 2", "Unlimited", "Unlimited"] },
-  { label: "History & activity logs", values: ["6 months", "24 months", "Unlimited"] },
+/** The limits table, one value per plan in the order Free, Starter, Growth, Enterprise. */
+const limits: { label: string; values: [string, string, string, string] }[] = [
+  { label: "Best for", values: ["Micro-teams & trial runs", "Small single-company teams", "Growing multi-shift & field teams", "Multi-company groups & large headcounts"] },
+  { label: "Monthly price", values: ["₱0 / mo (forever)", "₱3,499 / mo (up to 25 employees)", "₱6,599 / mo (up to 120 employees)", "Custom (starts at ₱14,999 / mo)"] },
+  { label: "Additional employee", values: ["Not available (upgrade to Starter)", "₱75 / employee / mo", "₱60 / employee / mo", "Volume-discounted (from ₱45 / mo)"] },
+  { label: "Max active employees", values: ["Up to 10", "Up to 60", "Up to 400", "Unlimited"] },
+  { label: "Companies", values: ["1 company", "1 company", "Up to 3 companies", "Unlimited"] },
+  { label: "Admin / staff users", values: ["1 user (Admin only)", "Up to 5 users", "Up to 12 users", "Unlimited"] },
+  { label: "Roles & permissions", values: ["Single Admin", "Default roles (Admin, HR, Timekeeper)", "Custom roles + per-user overrides", "Custom roles + per-user overrides"] },
+  { label: "Pay classes / schedules", values: ["1 schedule", "Up to 2", "Unlimited", "Unlimited"] },
+  { label: "History & activity logs", values: ["3 months", "6 months", "24 months", "Unlimited"] },
 ];
 
-type Feature = { label: string; text?: string; items?: { label: string; text: string }[] };
+type Feature = { label: string; text?: string; items?: { label: string; text: string }[]; excluded?: boolean };
 
 const tiers: { name: string; intro: string; plus?: string; features: Feature[] }[] = [
+  {
+    name: "Free",
+    intro: "Built for very small teams (up to 10 employees) or payroll officers testing Kinsena on live cutoffs.",
+    features: [
+      { label: "Employee Records", text: "Basic employee profiles, automatic employee numbering, and salary setup." },
+      { label: "Basic Timekeeping", text: "Biometric attendance file upload (.txt), up to 2 shift templates, holidays, DTR, overtime, undertime, and manhour computation." },
+      { label: "Regular Payroll", text: "1 pay schedule, editable BIR / SSS / PhilHealth / Pag-IBIG tables, regular payroll computation, and approve & post workflow." },
+      { label: "Essential Reports", text: "Company payroll journal (view/print) and department payslips." },
+      { label: "Limits / Exclusions", text: "No Excel exports, no statutory upload files or BIR 1601-C/2316/Alphalist, no special runs (SDSA, 13th Month, Last Pay).", excluded: true },
+    ],
+  },
   {
     name: "Starter",
     intro: "Built for small businesses running straightforward semi-monthly or monthly payroll from biometric exports.",
@@ -102,10 +123,11 @@ const tiers: { name: string; intro: string; plus?: string; features: Feature[] }
   },
 ];
 
-function FeatureItem({ label, text }: { label: string; text: string }) {
+function FeatureItem({ label, text, excluded = false }: { label: string; text: string; excluded?: boolean }) {
+  const Icon = excluded ? Minus : Check;
   return (
     <li className="flex gap-3">
-      <Check size={16} weight="bold" className="mt-[3px] shrink-0 text-accent" aria-hidden />
+      <Icon size={16} weight="bold" className={`mt-[3px] shrink-0 ${excluded ? "text-ink-faint" : "text-accent"}`} aria-hidden />
       <p className="text-[15px] leading-relaxed text-ink-soft">
         <span className="font-medium text-ink">{label}:</span> {text}
       </p>
@@ -126,7 +148,7 @@ export function Pricing() {
         </Reveal>
 
         {/* Plan cards */}
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.06} className="h-full">
               <div
@@ -167,8 +189,8 @@ export function Pricing() {
         <Reveal className="mt-16">
           <h3 className="text-2xl font-semibold tracking-tight">Compare limits</h3>
           <div className="mt-6 overflow-x-auto rounded-[var(--radius-panel)] border border-line bg-surface">
-            <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
-              <caption className="sr-only">Limits for the Starter, Growth and Enterprise plans</caption>
+            <table className="w-full min-w-[900px] border-collapse text-left text-[15px]">
+              <caption className="sr-only">Limits for the Free, Starter, Growth and Enterprise plans</caption>
               <thead>
                 <tr className="border-b border-line bg-sunken">
                   <th scope="col" className="px-5 py-4 font-medium text-ink-soft">
@@ -185,7 +207,7 @@ export function Pricing() {
               <tbody>
                 {limits.map((row) => (
                   <tr key={row.label} className="border-b border-line last:border-b-0">
-                    <th scope="row" className="w-[22%] px-5 py-4 align-top font-medium text-ink">{row.label}</th>
+                    <th scope="row" className="w-[18%] px-5 py-4 align-top font-medium text-ink">{row.label}</th>
                     {row.values.map((v, i) => (
                       <td key={i} className={`px-5 py-4 align-top text-ink-soft ${plans[i].recommended ? "bg-accent-soft/50" : ""}`}>{v}</td>
                     ))}
@@ -200,7 +222,7 @@ export function Pricing() {
         <Reveal className="mt-16">
           <h3 className="text-2xl font-semibold tracking-tight">Tier breakdown & included features</h3>
         </Reveal>
-        <div className="mt-6 grid gap-5 lg:grid-cols-3">
+        <div className="mt-6 grid gap-5 lg:grid-cols-2">
           {tiers.map((t, ti) => (
             <Reveal key={t.name} delay={ti * 0.06} className="h-full">
               <div className="h-full rounded-[var(--radius-panel)] border border-line bg-surface p-7 md:p-8">
@@ -224,7 +246,7 @@ export function Pricing() {
                         </ul>
                       </li>
                     ) : (
-                      <FeatureItem key={f.label} label={f.label} text={f.text ?? ""} />
+                      <FeatureItem key={f.label} label={f.label} text={f.text ?? ""} excluded={f.excluded} />
                     ),
                   )}
                 </ul>
