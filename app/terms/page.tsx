@@ -77,8 +77,7 @@ const sections: LegalSection[] = [
           of errors. We may need to take it down briefly for maintenance and will try to do so outside payroll cutoffs and tell you in advance when we can.
         </p>
         <p>
-          We improve Kinsena over time and may change or retire features. If we remove something important to your plan, we will tell you in advance. The Free plan
-          is provided as is.
+          We improve Kinsena over time and may change or retire features. If we remove something important to your plan, we will tell you in advance.
         </p>
       </>
     ),
