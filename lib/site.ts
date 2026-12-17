@@ -11,7 +11,7 @@ export const site = {
   name: "Kinsena",
   description:
     "Timekeeping, semi-monthly payroll, 13th month, last pay and government reports in one web app for Philippine HR and payroll teams.",
-  url: trim(process.env.NEXT_PUBLIC_SITE_URL) || "http://localhost:3000",
+  url: trim(process.env.NEXT_PUBLIC_SITE_URL) || "https://kinsena-ph.com",
   contactEmail: trim(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || "contact@kinsenaph.com",
 };
 
