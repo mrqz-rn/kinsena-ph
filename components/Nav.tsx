@@ -13,6 +13,7 @@ const links = [
   { id: "features", label: "Features" },
   { id: "payslips", label: "Payslips" },
   { id: "government", label: "Government" },
+  { id: "pricing", label: "Pricing" },
   { id: "faq", label: "FAQ" },
 ];
 

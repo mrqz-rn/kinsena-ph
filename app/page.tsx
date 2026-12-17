@@ -5,6 +5,7 @@ import { Government } from "@/components/Government";
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
 import { PayslipExplorer } from "@/components/PayslipExplorer";
+import { Pricing } from "@/components/Pricing";
 import { Stats } from "@/components/Stats";
 import { Walkthrough } from "@/components/Walkthrough";
 
@@ -19,6 +20,7 @@ export default function Home() {
         <FeatureTabs />
         <PayslipExplorer />
         <Government />
+        <Pricing />
         <Faq />
         <Closing />
       </main>

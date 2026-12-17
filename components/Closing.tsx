@@ -45,6 +45,7 @@ export function Footer() {
           <a href="#how" className="hover:text-ink">How it works</a>
           <a href="#features" className="hover:text-ink">Features</a>
           <a href="#government" className="hover:text-ink">Government</a>
+          <a href="#pricing" className="hover:text-ink">Pricing</a>
           <a href="#faq" className="hover:text-ink">FAQ</a>
         </nav>
         <p className="text-[13.5px] text-ink-faint">© 2026 Kinsena</p>
