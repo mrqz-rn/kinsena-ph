@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { List, X } from "@phosphor-icons/react";
@@ -49,17 +50,17 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/85 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 md:px-8" aria-label="Main">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Kinsena home">
+        <Link href="/#top" className="flex items-center gap-2.5" aria-label="Kinsena home">
           <Image src="/brand/kinsena-mark-512.png" alt="" width={32} height={32} className="rounded-[8px]" />
           <span className="text-[19px] font-semibold tracking-tight text-navy">Kinsena</span>
-        </a>
+        </Link>
         <ul className="hidden items-center gap-1 text-[14.5px] lg:flex">
           {links.map((l) => {
             const here = current === l.id;
             return (
               <li key={l.id}>
-                <a
-                  href={`#${l.id}`}
+                <Link
+                  href={`/#${l.id}`}
                   aria-current={here ? "location" : undefined}
                   className={`relative block rounded-full px-3.5 py-1.5 transition-colors ${here ? "text-ink" : "text-ink-soft hover:text-ink"}`}
                 >
@@ -71,7 +72,7 @@ export function Nav() {
                     />
                   )}
                   <span className="relative">{l.label}</span>
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -105,7 +106,7 @@ export function Nav() {
               <ul className="flex flex-col text-[16px]">
                 {links.map((l) => (
                   <li key={l.id}>
-                    <a href={`#${l.id}`} className={`block py-3 ${current === l.id ? "font-medium text-accent-strong" : "text-ink"}`} onClick={() => setOpen(false)}>{l.label}</a>
+                    <Link href={`/#${l.id}`} className={`block py-3 ${current === l.id ? "font-medium text-accent-strong" : "text-ink"}`} onClick={() => setOpen(false)}>{l.label}</Link>
                   </li>
                 ))}
               </ul>

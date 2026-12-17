@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { demoHref } from "@/lib/site";
+import Link from "next/link";
+import { demoHref, site } from "@/lib/site";
 import { PrimaryButton } from "./Buttons";
 import { Reveal } from "./Reveal";
 
@@ -42,13 +43,18 @@ export function Footer() {
           </div>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-3 text-[14.5px] text-ink-soft">
-          <a href="#how" className="hover:text-ink">How it works</a>
-          <a href="#features" className="hover:text-ink">Features</a>
-          <a href="#government" className="hover:text-ink">Government</a>
-          <a href="#pricing" className="hover:text-ink">Pricing</a>
-          <a href="#faq" className="hover:text-ink">FAQ</a>
+          <Link href="/#how" className="hover:text-ink">How it works</Link>
+          <Link href="/#features" className="hover:text-ink">Features</Link>
+          <Link href="/#government" className="hover:text-ink">Government</Link>
+          <Link href="/#pricing" className="hover:text-ink">Pricing</Link>
+          <Link href="/#faq" className="hover:text-ink">FAQ</Link>
+          <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+          <Link href="/terms" className="hover:text-ink">Terms</Link>
         </nav>
-        <p className="text-[13.5px] text-ink-faint">© 2026 Kinsena</p>
+        <div className="text-[13.5px] text-ink-faint md:text-right">
+          <a href={`mailto:${site.contactEmail}`} className="font-medium text-ink-soft hover:text-ink">{site.contactEmail}</a>
+          <p className="mt-1">© 2026 Kinsena</p>
+        </div>
       </div>
     </footer>
   );

@@ -23,7 +23,7 @@ The site has its own repository (https://github.com/mrqz-rn/kinsena-ph), separat
    | Name | Value | Used for |
    |---|---|---|
    | `NEXT_PUBLIC_SITE_URL` | `https://your-site-domain` (no trailing slash) | Social share card links, `sitemap.xml`, `robots.txt` |
-   | `NEXT_PUBLIC_CONTACT_EMAIL` | The inbox that takes demo requests | "Book a demo" opens an email to it. Without it, the button only scrolls to the demo section at the bottom. |
+   | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional. Defaults to `contact@kinsenaph.com` | Where clients reach us: "Book a demo" opens an email to it, and the footer, privacy policy and terms show it. |
 
 4. **Deploy.** These values are built into the page: after changing one, redeploy.
 
