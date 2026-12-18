@@ -1,18 +1,25 @@
 "use client";
 
-import { Check } from "@phosphor-icons/react";
+import { Check, Tag } from "@phosphor-icons/react";
 import { useId, useState } from "react";
-import { plans, type Plan } from "@/lib/pricing";
+import { applyPromo, plans, promo, type Plan } from "@/lib/pricing";
 import { demoHref } from "@/lib/site";
 import { PrimaryButton, SecondaryButton } from "./Buttons";
 
 const peso = (n: number) => `₱${n.toLocaleString("en-PH")}`;
 
-/** Monthly estimate for a headcount: base price, plus each employee above the included number. Null if the plan cannot cover it or is quoted. */
-function estimate(plan: Plan, people: number): number | null {
+/** Regular monthly estimate for a headcount. Null if the plan cannot cover it or is quoted. */
+function regularEstimate(plan: Plan, people: number): number | null {
   if (plan.base === null || plan.included === null || plan.perExtra === null) return null;
   if (plan.max !== null && people > plan.max) return null;
   return plan.base + Math.max(0, people - plan.included) * plan.perExtra;
+}
+
+/** Monthly estimate using the displayed (discounted when promo is active) base and extra-seat rates. */
+function estimate(plan: Plan, people: number): number | null {
+  if (plan.base === null || plan.included === null || plan.perExtra === null) return null;
+  if (plan.max !== null && people > plan.max) return null;
+  return applyPromo(plan.base) + Math.max(0, people - plan.included) * applyPromo(plan.perExtra);
 }
 
 /** The cheapest plan that covers the headcount; Enterprise once no listed plan does. */
@@ -37,6 +44,16 @@ export function PricingPlans() {
 
   return (
     <div>
+      {promo.active && (
+        <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[var(--radius-panel)] border border-accent/25 bg-accent-soft/75 px-5 py-3.5 text-[14.5px] text-ink">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-accent-ink">
+            <Tag size={13} weight="bold" aria-hidden />
+            {promo.label}
+          </span>
+          <p className="font-medium text-ink">{promo.summary}</p>
+        </div>
+      )}
+
       {/* Headcount estimator */}
       <div className="flex flex-col gap-5 rounded-[var(--radius-panel)] bg-navy-soft p-6 md:flex-row md:items-center md:gap-10 md:p-8">
         <div className="md:w-[34%]">
@@ -74,8 +91,12 @@ export function PricingPlans() {
       <div className="mt-5 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface lg:grid lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_1fr]">
         {plans.map((p, i) => {
           const cost = estimate(p, people);
+          const regCost = regularEstimate(p, people);
           const isFit = p.name === fit;
           const tooMany = p.max !== null && people > p.max;
+          const displayBase = p.base !== null ? applyPromo(p.base) : null;
+          const displayExtra = p.perExtra !== null ? applyPromo(p.perExtra) : null;
+          const displayStart = p.startingPrice !== undefined ? applyPromo(p.startingPrice) : null;
           return (
             <article
               key={p.name}
@@ -103,21 +124,43 @@ export function PricingPlans() {
 
               {/* List price */}
               <div className="mt-7 border-t border-line pt-6">
-                {p.base !== null ? (
+                {p.base !== null && displayBase !== null ? (
                   <>
+                    {promo.active && (
+                      <div className="mb-2 flex items-center gap-2">
+                        <span className="text-[14.5px] text-ink-faint line-through tabular-nums">{peso(p.base)} / mo</span>
+                        <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent-strong">
+                          {promo.percent}% off
+                        </span>
+                      </div>
+                    )}
                     <p className="flex items-baseline gap-2">
-                      <span className="text-[2.6rem] font-semibold leading-none tracking-tight text-navy tabular-nums">{peso(p.base)}</span>
+                      <span className="text-[2.6rem] font-semibold leading-none tracking-tight text-navy tabular-nums">{peso(displayBase)}</span>
                       <span className="text-[15px] text-ink-soft">/ mo</span>
                     </p>
                     <p className="mt-3 text-[14.5px] leading-snug text-ink-soft">
-                      Includes {p.included} employees. {p.extraLabel}, up to {p.max} in all.
+                      Includes {p.included} employees.{" "}
+                      {promo.active && displayExtra !== null && p.perExtra !== null
+                        ? `${peso(displayExtra)} per extra employee (reg. ${peso(p.perExtra)})`
+                        : p.extraLabel}
+                      , up to {p.max} in all.
                     </p>
                   </>
                 ) : (
                   <>
+                    {promo.active && p.startingPrice !== undefined && (
+                      <div className="mb-2 flex items-center gap-2">
+                        <span className="text-[14.5px] text-ink-faint line-through tabular-nums">Starts at {peso(p.startingPrice)} / mo</span>
+                        <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent-strong">
+                          {promo.percent}% off
+                        </span>
+                      </div>
+                    )}
                     <p className="text-[2.6rem] font-semibold leading-none tracking-tight text-navy">Custom</p>
                     <p className="mt-3 text-[14.5px] text-ink-soft">
-                      {p.customNote}. {p.extraLabel}.
+                      {promo.active && displayStart !== null
+                        ? `Starts at ${peso(displayStart)} / mo. ${p.promoExtraLabel ?? p.extraLabel}.`
+                        : `${p.customNote}. ${p.extraLabel}.`}
                     </p>
                   </>
                 )}
@@ -128,8 +171,15 @@ export function PricingPlans() {
                 <div className="rounded-[var(--radius-control)] border border-line bg-surface px-4 py-3" aria-live="polite">
                   <p className="text-[13px] text-ink-faint">For {people.toLocaleString("en-PH")} employees</p>
                   {cost !== null ? (
-                    <p className="mt-0.5 text-[16.5px] font-semibold leading-6 tabular-nums text-ink">
-                      About {peso(cost)} <span className="font-normal text-ink-soft">/ mo</span>
+                    <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[16.5px] font-semibold leading-6 tabular-nums text-ink">
+                      <span>
+                        About {peso(cost)} <span className="font-normal text-ink-soft">/ mo</span>
+                      </span>
+                      {promo.active && regCost !== null && (
+                        <span className="text-[13.5px] font-normal text-ink-faint line-through">
+                          {peso(regCost)}
+                        </span>
+                      )}
                     </p>
                   ) : tooMany ? (
                     <p className="mt-0.5 text-[16.5px] font-medium leading-6 text-ink-soft">Covers up to {p.max} employees</p>
@@ -163,7 +213,9 @@ export function PricingPlans() {
         })}
       </div>
       <p className="mt-3 text-[13px] text-ink-faint">
-        Estimates use the list prices above. Your quote confirms the final price.
+        {promo.active
+          ? `Estimates include the ${promo.percent}% limited-time offer for your first 12 months. Your quote confirms the final price.`
+          : "Estimates use the list prices above. Your quote confirms the final price."}
       </p>
     </div>
   );

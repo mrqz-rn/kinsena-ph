@@ -1,5 +1,5 @@
 import { faqs } from "./faq";
-import { plans } from "./pricing";
+import { applyPromo, plans } from "./pricing";
 import { site } from "./site";
 
 /** Safely serialize JSON-LD for a `<script type="application/ld+json">` tag. */
@@ -74,7 +74,8 @@ export function homeJsonLd(): Record<string, unknown> {
           "Role-based access control and Google Authenticator TOTP two-factor authentication",
         ],
         offers: plans.map((plan) => {
-          const price = plan.base ?? plan.startingPrice;
+          const regularPrice = plan.base ?? plan.startingPrice;
+          const price = regularPrice !== undefined ? applyPromo(regularPrice) : undefined;
           return {
             "@type": "Offer",
             name: `${site.name} ${plan.name}`,

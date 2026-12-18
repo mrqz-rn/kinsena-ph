@@ -1,20 +1,34 @@
 export type PlanFeature = { label: string; detail: string };
 
+/** Active limited-time offer applied across plan cards, the estimator, and structured data. */
+export const promo = {
+  active: true,
+  discount: 0.25,
+  percent: 25,
+  label: "Limited-time offer",
+  summary: "Save 25% on your subscription for your first 12 months.",
+} as const;
+
+export function applyPromo(amount: number): number {
+  return promo.active ? Math.round(amount * (1 - promo.discount)) : amount;
+}
+
 export type Plan = {
   name: string;
   tagline: string;
   bestFor: string;
-  /** Monthly base price in pesos; null for a custom quote. */
+  /** Regular monthly base price in pesos; null for a custom quote. */
   base: number | null;
   /** Employees covered by the base price. */
   included: number | null;
-  /** Price per employee above `included`. */
+  /** Regular price per employee above `included`. */
   perExtra: number | null;
   /** Most active employees the plan allows; null for unlimited. */
   max: number | null;
   extraLabel: string;
+  promoExtraLabel?: string;
   customNote?: string;
-  /** Starting monthly price in pesos for structured data when `base` is null. */
+  /** Regular starting monthly price in pesos for structured data when `base` is null. */
   startingPrice?: number;
   cta: string;
   plus?: string;
@@ -70,6 +84,7 @@ export const plans: Plan[] = [
     perExtra: null,
     max: null,
     extraLabel: "Volume-discounted, from ₱45 per employee",
+    promoExtraLabel: "Volume-discounted, from ₱34 per employee (reg. ₱45)",
     customNote: "Starts at ₱14,999 / mo",
     startingPrice: 14999,
     cta: "Talk to us",
