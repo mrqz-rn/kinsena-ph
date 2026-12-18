@@ -1,5 +1,6 @@
 import { DeviceMobile, Key, LockKey, ShieldCheck, Fingerprint, Scales } from "@phosphor-icons/react/ssr";
-import { Reveal } from "./Reveal";
+import { Reveal, Stagger, StaggerItem } from "./Reveal";
+import { SectionHeader } from "./SectionHeader";
 
 const pillars = [
   {
@@ -41,31 +42,27 @@ export function Security() {
   return (
     <section id="security" className="border-t border-line bg-surface py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
-          <div>
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-strong">Security and 2FA</p>
-            <h2 className="mt-4 max-w-[18ch] text-3xl font-semibold tracking-tight [text-wrap:balance] md:text-5xl md:leading-[1.05]">
-              Built for salaries, TINs and statutory IDs.
-            </h2>
-          </div>
-          <p className="max-w-[54ch] text-[16.5px] leading-relaxed text-ink-soft [text-wrap:pretty]">
-            Payroll records are the most sensitive data a company holds. Kinsena protects every sign-in with two-factor authentication, encrypts web traffic end to end, and limits every endpoint to the role that needs it.
-          </p>
-        </Reveal>
+        <SectionHeader
+          label="Security and 2FA"
+          title="Built for salaries, TINs and statutory IDs."
+          description="Payroll records are the most sensitive data a company holds. Kinsena protects every sign-in with two-factor authentication, encrypts web traffic end to end, and limits every endpoint to the role that needs it."
+        />
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.05}>
-              <div className="h-full rounded-[var(--radius-panel)] border border-line bg-canvas p-7 md:p-8">
-                <div className="flex items-center gap-3">
-                  <p.icon size={22} weight="duotone" className="shrink-0 text-accent" />
+        <Stagger stagger={0.06} className="mt-14 grid gap-5 md:grid-cols-2">
+          {pillars.map((p) => (
+            <StaggerItem key={p.title} className="h-full">
+              <div className="group h-full rounded-[var(--radius-panel)] border border-line bg-canvas p-7 shadow-[0_2px_10px_-4px_oklch(0.22_0.012_260/0.05)] will-change-transform transition-[border-color,box-shadow,transform,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-accent/45 hover:bg-surface hover:shadow-[0_20px_40px_-20px_oklch(0.35_0.06_170/0.26)] md:p-8">
+                <div className="flex items-center gap-3.5">
+                  <span className="inline-grid size-10 shrink-0 place-items-center rounded-[10px] bg-accent-soft text-accent-strong transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-3 group-hover:scale-110">
+                    <p.icon size={20} weight="duotone" aria-hidden />
+                  </span>
                   <h3 className="text-lg font-semibold text-ink">{p.title}</h3>
                 </div>
                 <p className="mt-3.5 text-[15px] leading-relaxed text-ink-soft">{p.body}</p>
               </div>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
         <Reveal delay={0.12} className="mt-5">
           <div className="grid gap-6 rounded-[var(--radius-panel)] bg-navy-soft p-6 md:grid-cols-2 md:gap-10 md:p-8">

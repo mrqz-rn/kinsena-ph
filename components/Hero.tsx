@@ -9,7 +9,7 @@ export function Hero() {
       {/* Faint green-to-teal wash from the logo, behind the product shot. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[30%] h-[720px] w-[1200px] -translate-x-1/2 rounded-full opacity-70 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-[30%] h-[720px] w-[1200px] -translate-x-1/2 rounded-full opacity-70 blur-3xl motion-safe:animate-[ambient-float_14s_ease-in-out_infinite]"
         style={{ background: "radial-gradient(closest-side, oklch(0.9 0.07 172 / 0.6), oklch(0.93 0.05 200 / 0.3) 60%, transparent)" }}
       />
       <div className="relative mx-auto max-w-7xl px-5 pt-14 md:px-8 md:pt-20">

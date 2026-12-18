@@ -5,6 +5,7 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check } from "@phosphor-icons/react";
 import { screens } from "@/lib/screens";
+import { SectionHeader } from "./SectionHeader";
 
 type Tab = { id: string; label: string; title: string; body: string; points: string[]; screen: StaticImageData; screenName: string; alt: string };
 
@@ -65,28 +66,33 @@ export function FeatureTabs() {
 
   return (
     <section id="features" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-      <h2 className="max-w-[18ch] text-3xl font-semibold tracking-tight md:text-5xl md:leading-[1.05]">Everything a payroll officer touches, in one app.</h2>
-      <p className="mt-5 max-w-[56ch] text-[16.5px] leading-relaxed text-ink-soft">Pick an area to see the real screen and what it does.</p>
+      <SectionHeader
+        label="Inside the app"
+        title="Everything a payroll officer touches, in one app."
+        description="Pick an area to see the real screen and what it does."
+      />
 
-      <div role="tablist" aria-label="Features" onKeyDown={onKey} className="mt-9 flex snap-x gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1 [scrollbar-width:none] md:inline-flex">
-        {tabs.map((t, i) => (
-          <button
-            key={t.id}
-            ref={(el) => { buttons.current[i] = el; }}
-            role="tab"
-            id={`${base}-tab-${t.id}`}
-            aria-selected={current === i}
-            aria-controls={`${base}-panel-${t.id}`}
-            tabIndex={current === i ? 0 : -1}
-            onClick={() => setCurrent(i)}
-            className={`relative shrink-0 snap-start rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors md:px-5 ${current === i ? "text-accent-ink" : "text-ink-soft hover:text-ink"}`}
-          >
-            {current === i && (
-              <motion.span layoutId="feature-tab" className="absolute inset-0 rounded-full bg-accent" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }} />
-            )}
-            <span className="relative">{t.label}</span>
-          </button>
-        ))}
+      <div className="mt-9 flex justify-center">
+        <div role="tablist" aria-label="Features" onKeyDown={onKey} className="flex max-w-full snap-x gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1 shadow-[0_1px_3px_oklch(0.22_0.012_260/0.04)] [scrollbar-width:none] md:inline-flex">
+          {tabs.map((t, i) => (
+            <button
+              key={t.id}
+              ref={(el) => { buttons.current[i] = el; }}
+              role="tab"
+              id={`${base}-tab-${t.id}`}
+              aria-selected={current === i}
+              aria-controls={`${base}-panel-${t.id}`}
+              tabIndex={current === i ? 0 : -1}
+              onClick={() => setCurrent(i)}
+              className={`relative shrink-0 snap-start rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors md:px-5 ${current === i ? "text-accent-ink" : "text-ink-soft hover:text-ink"}`}
+            >
+              {current === i && (
+                <motion.span layoutId="feature-tab" className="absolute inset-0 rounded-full bg-accent" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }} />
+              )}
+              <span className="relative">{t.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center">

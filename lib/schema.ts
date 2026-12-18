@@ -28,6 +28,13 @@ export function homeJsonLd(): Record<string, unknown> {
           height: 512,
         },
         email: site.contactEmail,
+        telephone: site.contactPhone,
+        sameAs: [site.facebookUrl],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Antipolo",
+          addressCountry: "PH",
+        },
         areaServed: {
           "@type": "Country",
           name: "Philippines",
@@ -36,6 +43,7 @@ export function homeJsonLd(): Record<string, unknown> {
           "@type": "ContactPoint",
           contactType: "sales",
           email: site.contactEmail,
+          telephone: site.contactPhone,
           areaServed: "PH",
           availableLanguage: ["English"],
         },

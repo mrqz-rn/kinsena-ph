@@ -1,17 +1,53 @@
-import { CalendarBlank, FileText, PencilSimpleLine, UserCheck } from "@phosphor-icons/react/ssr";
-import { Reveal } from "./Reveal";
+import {
+  CalendarBlank,
+  Check,
+  FilePdf,
+  FileText,
+  PencilSimpleLine,
+  ShieldCheck,
+  UserCheck,
+} from "@phosphor-icons/react/ssr";
+import { Reveal, Stagger, StaggerItem } from "./Reveal";
+import { SectionHeader } from "./SectionHeader";
 
-const groups = [
+const cards = [
   {
-    title: "Every month",
-    icon: CalendarBlank,
-    items: ["Contribution summary", "SSS report and upload file", "PhilHealth report and upload file", "Pag-IBIG contributions", "SSS and Pag-IBIG loan remittances", "Individual remittance", "BIR 1601-C"],
-  },
-  {
-    title: "At year end",
     icon: FileText,
-    items: ["Alphalist, schedules 1 and 2", "BIR Form 2316 on the official form, with signatures", "13th month and leave conversion", "Year-end closing"],
+    iconBg: "bg-navy text-white",
+    title: "BIR Alphalist & 1601-C",
+    body: "Monthly withholding tax on BIR 1601-C and year-end Alphalist schedules 1 and 2, built directly from posted payroll.",
+    tag: "Monthly & year-end",
   },
+  {
+    icon: FilePdf,
+    iconBg: "bg-accent text-accent-ink",
+    title: "BIR Form 2316",
+    body: "Batch BIR Form 2316 generated on the official PDF form with signatory images, ready to print or distribute to employees.",
+    tag: "Official PDF form",
+  },
+  {
+    icon: ShieldCheck,
+    iconBg: "bg-[#167b7e] text-white",
+    title: "Government Contributions",
+    body: "SSS, PhilHealth and Pag-IBIG contribution summaries, upload files and loan remittances from editable agency tables.",
+    tag: "Editable tables",
+  },
+  {
+    icon: CalendarBlank,
+    iconBg: "bg-accent-strong text-accent-ink",
+    title: "13th Month & Last Pay",
+    body: "13th month pay with adjustments and unused leave conversion, plus final pay with loan settlement and year-end closing.",
+    tag: "No spreadsheets",
+  },
+];
+
+const badges = [
+  "BIR 1601-C",
+  "BIR Form 2316",
+  "Alphalist schedules 1 & 2",
+  "SSS, PhilHealth & Pag-IBIG",
+  "SSS & Pag-IBIG loans",
+  "Minimum wage earners",
 ];
 
 const notes = [
@@ -27,59 +63,58 @@ const notes = [
   },
 ];
 
-const marquee = ["BIR 1601-C", "BIR 2316", "Alphalist", "SSS contributions", "PhilHealth contributions", "Pag-IBIG contributions", "SSS loans", "Pag-IBIG loans", "13th month", "Last pay"];
-
 export function Government() {
   return (
-    <section id="government" className="overflow-hidden py-24 md:py-32">
+    <section id="government" className="bg-canvas py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-strong">Government and year-end</p>
-          <h2 className="mt-4 max-w-[20ch] text-3xl font-semibold tracking-tight md:text-5xl md:leading-[1.05]">Remittances and BIR forms, straight from posted payroll.</h2>
-          <p className="mt-5 max-w-[60ch] text-[16.5px] leading-relaxed text-ink-soft">
-            Reports read the same numbers the payslips show, so the 1601-C, the alphalist and each 2316 agree with what employees were paid.
-          </p>
+        <SectionHeader
+          label="Philippine compliance"
+          title="Remittances and BIR forms, straight from posted payroll."
+          description="Reports read the same numbers the payslips show, so the 1601-C, the alphalist and each BIR Form 2316 agree with what employees were paid."
+        />
+
+        <Stagger stagger={0.06} className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map((card) => (
+            <StaggerItem key={card.title} className="h-full">
+              <div className="group flex h-full flex-col justify-between rounded-[var(--radius-panel)] border border-line bg-surface p-7 shadow-[0_2px_12px_-4px_oklch(0.22_0.012_260/0.06)] will-change-transform transition-[border-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-accent/45 hover:shadow-[0_22px_44px_-20px_oklch(0.35_0.06_170/0.3)]">
+                <div>
+                  <span className={`inline-grid size-11 place-items-center rounded-[12px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-3 group-hover:scale-110 ${card.iconBg}`}>
+                    <card.icon size={22} weight="duotone" aria-hidden />
+                  </span>
+                  <h3 className="mt-5 text-[18px] font-semibold tracking-tight text-ink">{card.title}</h3>
+                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-soft">{card.body}</p>
+                </div>
+                <p className="mt-6 text-[12.5px] font-semibold text-accent-strong">{card.tag}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+
+        <Stagger stagger={0.04} delay={0.08} className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          {badges.map((badge) => (
+            <StaggerItem key={badge}>
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink shadow-[0_1px_2px_oklch(0.22_0.012_260/0.04)] will-change-transform transition-[border-color,transform,box-shadow] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-accent/45 hover:shadow-[0_10px_22px_-12px_oklch(0.35_0.06_170/0.3)]">
+                <Check size={14} weight="bold" className="shrink-0 text-accent" aria-hidden />
+                {badge}
+              </span>
+            </StaggerItem>
+          ))}
+        </Stagger>
+
+        <Reveal delay={0.12} className="mt-10">
+          <div className="grid gap-6 rounded-[var(--radius-panel)] bg-navy-soft p-6 md:grid-cols-2 md:gap-10 md:p-8">
+            {notes.map((n) => (
+              <div key={n.title} className="flex gap-4">
+                <n.icon size={24} weight="duotone" className="mt-0.5 shrink-0 text-navy" aria-hidden />
+                <div>
+                  <h3 className="text-[16px] font-semibold text-ink">{n.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{n.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </Reveal>
       </div>
-
-      {/* The breadth of filings, drifting slowly; it stops for reduced motion and on hover. */}
-      <div className="group relative mt-14 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]" aria-hidden>
-        <div className="flex w-max gap-4 motion-safe:animate-[marquee_48s_linear_infinite] group-hover:[animation-play-state:paused]">
-          {[...marquee, ...marquee].map((m, i) => (
-            <span key={i} className="whitespace-nowrap rounded-full border border-line-strong bg-surface px-6 py-3 text-[17px] font-medium text-ink">{m}</span>
-          ))}
-        </div>
-      </div>
-
-      <div className="mx-auto mt-14 grid max-w-7xl gap-5 px-5 md:grid-cols-[1.3fr_1fr] md:px-8">
-        {groups.map((g, gi) => (
-          <Reveal key={g.title} delay={gi * 0.06}>
-            <div className="h-full rounded-[var(--radius-panel)] border border-line bg-surface p-7 md:p-9">
-              <div className="flex items-center gap-3">
-                <g.icon size={22} weight="duotone" className="text-accent" />
-                <h3 className="text-lg font-semibold">{g.title}</h3>
-              </div>
-              <ul className="mt-6 grid gap-x-6 gap-y-3 text-[15px] text-ink sm:grid-cols-2">
-                {g.items.map((item) => <li key={item} className="border-l-2 border-line-strong pl-3 leading-snug">{item}</li>)}
-              </ul>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-      <Reveal delay={0.1} className="mx-auto mt-5 max-w-7xl px-5 md:px-8">
-        <div className="grid gap-6 rounded-[var(--radius-panel)] bg-navy-soft p-6 md:grid-cols-2 md:gap-10 md:p-8">
-          {notes.map((n) => (
-            <div key={n.title} className="flex gap-4">
-              <n.icon size={24} weight="duotone" className="mt-0.5 shrink-0 text-navy" />
-              <div>
-                <h3 className="text-[16px] font-semibold text-ink">{n.title}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{n.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Reveal>
     </section>
   );
 }

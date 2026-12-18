@@ -24,7 +24,7 @@ The site has its own repository (https://github.com/mrqz-rn/kinsena-ph), separat
    | Name | Value | Used for |
    |---|---|---|
    | `NEXT_PUBLIC_SITE_URL` | `https://kinsena-ph.com` (no trailing slash) | Canonical links, social share cards, `sitemap.xml`, `robots.txt` |
-   | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional. Defaults to `contact@kinsenaph.com` | Where clients reach us: "Book a demo" opens an email to it, and the footer, privacy policy and terms show it. |
+   | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional. Defaults to `contact@kinsena-ph.com` | Where clients reach us: "Book a demo" opens an email to it, and the footer, privacy policy and terms show it. |
    | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional | Google Search Console verification meta tag (`google-site-verification`). |
 
 3. Under **Settings -> Custom Domains**, attach `kinsena-ph.com` (and `www.kinsena-ph.com`, which permanently redirects to the apex domain). The default `*.onrender.com` URL automatically sends `X-Robots-Tag: noindex, nofollow` so Google only indexes your custom domain.

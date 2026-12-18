@@ -9,6 +9,7 @@ import { PayslipExplorer } from "@/components/PayslipExplorer";
 import { Pricing } from "@/components/Pricing";
 import { Security } from "@/components/Security";
 import { Stats } from "@/components/Stats";
+import { SuiteGrid } from "@/components/SuiteGrid";
 import { Walkthrough } from "@/components/Walkthrough";
 import { homeJsonLd, serializeJsonLd } from "@/lib/schema";
 
@@ -31,6 +32,7 @@ export default function Home() {
         <Hero />
         <Stats />
         <Walkthrough />
+        <SuiteGrid />
         <FeatureTabs />
         <PayslipExplorer />
         <Government />

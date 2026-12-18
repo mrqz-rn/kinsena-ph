@@ -69,12 +69,12 @@ export function Nav() {
                 <Link
                   href={`/#${l.id}`}
                   aria-current={here ? "location" : undefined}
-                  className={`relative block rounded-full px-3.5 py-1.5 transition-colors ${here ? "text-ink" : "text-ink-soft hover:text-ink"}`}
+                  className={`relative block rounded-full px-3.5 py-1.5 transition-colors duration-200 ${here ? "font-medium text-accent-strong" : "text-ink-soft hover:text-ink"}`}
                 >
                   {here && (
                     <motion.span
                       layoutId="nav-current"
-                      className="absolute inset-0 rounded-full bg-sunken"
+                      className="absolute inset-0 rounded-full bg-accent-soft ring-1 ring-inset ring-accent/20"
                       transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 34 }}
                     />
                   )}

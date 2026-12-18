@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import { PricingPlans } from "./PricingPlans";
 import { Reveal } from "./Reveal";
+import { SectionHeader } from "./SectionHeader";
 
 const planNames = ["Starter", "Growth", "Enterprise"] as const;
 
@@ -20,17 +21,11 @@ export function Pricing() {
   return (
     <section id="pricing" className="border-t border-line pb-28 pt-24 md:pb-36 md:pt-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
-          <div>
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-strong">Pricing</p>
-            <h2 className="mt-4 max-w-[18ch] text-3xl font-semibold tracking-tight [text-wrap:balance] md:text-5xl md:leading-[1.05]">
-              Priced by the people on your payroll.
-            </h2>
-          </div>
-          <p className="max-w-[52ch] text-[16.5px] leading-relaxed text-ink-soft [text-wrap:pretty]">
-            Every plan runs timekeeping, payroll and the monthly government reports. Bigger plans add special runs, year-end forms and more companies. Every plan starts with a demo on your own data.
-          </p>
-        </Reveal>
+        <SectionHeader
+          label="Pricing"
+          title="Priced by the people on your payroll."
+          description="Every plan runs timekeeping, payroll and the monthly government reports. Bigger plans add special runs, year-end forms and more companies. Every plan starts with a demo on your own data."
+        />
 
         <Reveal delay={0.05} className="mt-12">
           <PricingPlans />

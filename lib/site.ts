@@ -3,7 +3,7 @@
  * Service -> Environment, then trigger a redeploy).
  *
  *  NEXT_PUBLIC_SITE_URL                  this site's public address, for canonical links, social cards and the sitemap
- *  NEXT_PUBLIC_CONTACT_EMAIL             where clients reach us ("Book a demo", footer, privacy and terms); default contact@kinsenaph.com
+ *  NEXT_PUBLIC_CONTACT_EMAIL             where clients reach us ("Book a demo", footer, privacy and terms); default contact@kinsena-ph.com
  *  NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION  optional Google Search Console verification token
  */
 const trim = (v: string | undefined) => (v ?? "").trim().replace(/\/+$/, "");
@@ -27,7 +27,11 @@ export const site = {
     "HR and payroll web app Philippines",
   ],
   url: trim(process.env.NEXT_PUBLIC_SITE_URL) || "https://kinsena-ph.com",
-  contactEmail: trim(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || "contact@kinsenaph.com",
+  contactEmail: trim(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || "contact@kinsena-ph.com",
+  contactPhone: "+63 927 261 2719",
+  contactPhoneHref: "tel:+639272612719",
+  location: "Antipolo, Philippines",
+  facebookUrl: "https://www.facebook.com/people/Kinsena-PH/61596599878619/",
   googleSiteVerification: (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "").trim() || undefined,
 };
 
