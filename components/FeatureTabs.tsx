@@ -40,9 +40,9 @@ const tabs: Tab[] = [
     screen: screens.employee, screenName: "Employee profile", alt: "An employee profile with assignment, compensation and statutory registrations",
   },
   {
-    id: "access", label: "Access", title: "Access by role, adjusted per person",
-    body: "Administrator, HR and Timekeeper come ready. Build your own roles module by module and fine-tune one person without changing their role.",
-    points: ["Default roles cannot be deleted and the administrator keeps everything", "Changes that would lock everyone out are refused", "Payroll runs, holds, postings and user changes go to an activity log"],
+    id: "access", label: "Access & 2FA", title: "Role-based access, backed by 2FA",
+    body: "Administrator, HR and Timekeeper come ready. Build your own roles module by module, protect sign-ins with Google Authenticator, and encrypt every request and response.",
+    points: ["Google Authenticator TOTP 2FA with single-use recovery codes", "Forced password change after admin resets and session revocation", "Changes that would lock everyone out are refused, and actions go to an activity log"],
     screen: screens.roles, screenName: "Roles and access", alt: "Roles and access with the modules each role can use",
   },
 ];

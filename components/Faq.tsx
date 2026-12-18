@@ -19,7 +19,11 @@ const faqs = [
   },
   {
     q: "Who can see salaries?",
-    a: "Only the roles you allow. Each role gets the modules and actions you tick, and you can add or remove access for one person without changing their role.",
+    a: "Only the roles you allow. Each role gets the modules and actions you tick, and you can add or remove access for one person without changing their role. Non-HR roles only see employee lookup fields, never salaries, bank accounts or statutory numbers.",
+  },
+  {
+    q: "How are sign-ins and payroll data protected?",
+    a: "Staff accounts support two-factor authentication with Google Authenticator (or any TOTP app) plus eight single-use recovery codes, enforced server-side before a session token is issued. Web requests and JSON responses are also encrypted with ephemeral ECDH and AES-256-GCM session keys over HTTPS, and admin password resets require a new password on next sign-in.",
   },
   {
     q: "Can we take the numbers out?",
