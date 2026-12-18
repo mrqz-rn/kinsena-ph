@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Tag } from "@phosphor-icons/react";
+import { ArrowRight, Check, Sparkle } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 import { applyPromo, plans, promo, type Plan } from "@/lib/pricing";
 import { demoHref } from "@/lib/site";
@@ -45,12 +45,39 @@ export function PricingPlans() {
   return (
     <div>
       {promo.active && (
-        <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[var(--radius-panel)] border border-accent/25 bg-accent-soft/75 px-5 py-3.5 text-[14.5px] text-ink">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-accent-ink">
-            <Tag size={13} weight="bold" aria-hidden />
-            {promo.label}
-          </span>
-          <p className="font-medium text-ink">{promo.summary}</p>
+        <div className="relative mb-6 overflow-hidden rounded-[var(--radius-panel)] bg-navy px-6 py-7 text-white md:px-9 md:py-8">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-20 -top-20 size-[320px] rounded-full opacity-35 blur-3xl"
+            style={{ background: "radial-gradient(closest-side, oklch(0.65 0.14 165), transparent)" }}
+          />
+          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-6">
+              <div className="inline-flex shrink-0 flex-col items-start justify-center rounded-[var(--radius-control)] border border-white/15 bg-white/10 px-4 py-3 sm:items-center">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-soft">Pioneer rate</span>
+                <span className="mt-0.5 text-3xl font-semibold leading-none tracking-tight text-white tabular-nums">
+                  {promo.percent}% OFF
+                </span>
+                <span className="mt-1 text-[12px] text-white/75">First 12 months</span>
+              </div>
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-accent-ink">
+                  <Sparkle size={13} weight="fill" aria-hidden />
+                  {promo.label}
+                </span>
+                <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-white md:text-2xl">
+                  {promo.headline}
+                </h3>
+                <p className="mt-1.5 max-w-[58ch] text-[14.5px] leading-relaxed text-white/80">
+                  {promo.summary}
+                </p>
+              </div>
+            </div>
+            <PrimaryButton href={demoHref} className="h-11 shrink-0 px-5 text-[15px]">
+              {promo.cta}
+              <ArrowRight size={16} weight="bold" aria-hidden />
+            </PrimaryButton>
+          </div>
         </div>
       )}
 
@@ -129,8 +156,8 @@ export function PricingPlans() {
                     {promo.active && (
                       <div className="mb-2 flex items-center gap-2">
                         <span className="text-[14.5px] text-ink-faint line-through tabular-nums">{peso(p.base)} / mo</span>
-                        <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent-strong">
-                          {promo.percent}% off
+                        <span className="rounded-full bg-accent px-2.5 py-0.5 text-[12px] font-semibold text-accent-ink">
+                          Save {promo.percent}%
                         </span>
                       </div>
                     )}
@@ -151,8 +178,8 @@ export function PricingPlans() {
                     {promo.active && p.startingPrice !== undefined && (
                       <div className="mb-2 flex items-center gap-2">
                         <span className="text-[14.5px] text-ink-faint line-through tabular-nums">Starts at {peso(p.startingPrice)} / mo</span>
-                        <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent-strong">
-                          {promo.percent}% off
+                        <span className="rounded-full bg-accent px-2.5 py-0.5 text-[12px] font-semibold text-accent-ink">
+                          Save {promo.percent}%
                         </span>
                       </div>
                     )}
@@ -171,16 +198,23 @@ export function PricingPlans() {
                 <div className="rounded-[var(--radius-control)] border border-line bg-surface px-4 py-3" aria-live="polite">
                   <p className="text-[13px] text-ink-faint">For {people.toLocaleString("en-PH")} employees</p>
                   {cost !== null ? (
-                    <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[16.5px] font-semibold leading-6 tabular-nums text-ink">
-                      <span>
-                        About {peso(cost)} <span className="font-normal text-ink-soft">/ mo</span>
-                      </span>
-                      {promo.active && regCost !== null && (
-                        <span className="text-[13.5px] font-normal text-ink-faint line-through">
-                          {peso(regCost)}
+                    <>
+                      <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[16.5px] font-semibold leading-6 tabular-nums text-ink">
+                        <span>
+                          About {peso(cost)} <span className="font-normal text-ink-soft">/ mo</span>
                         </span>
+                        {promo.active && regCost !== null && (
+                          <span className="text-[13.5px] font-normal text-ink-faint line-through">
+                            {peso(regCost)}
+                          </span>
+                        )}
+                      </p>
+                      {promo.active && regCost !== null && regCost > cost && (
+                        <p className="mt-1 text-[12.5px] font-medium text-accent-strong tabular-nums">
+                          Pioneer savings: {peso(regCost - cost)} / mo ({peso((regCost - cost) * 12)} / yr)
+                        </p>
                       )}
-                    </p>
+                    </>
                   ) : tooMany ? (
                     <p className="mt-0.5 text-[16.5px] font-medium leading-6 text-ink-soft">Covers up to {p.max} employees</p>
                   ) : (

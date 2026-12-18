@@ -5,8 +5,10 @@ export const promo = {
   active: true,
   discount: 0.25,
   percent: 25,
-  label: "Limited-time offer",
-  summary: "Save 25% on your subscription for your first 12 months.",
+  label: "Limited-time pioneer offer",
+  headline: "Register as a pioneer client and save 25% for your first 12 months.",
+  summary: "Early businesses that register with us lock in 25% off both the monthly base plan and extra-employee rates for a full year.",
+  cta: "Register as a pioneer",
 } as const;
 
 export function applyPromo(amount: number): number {
