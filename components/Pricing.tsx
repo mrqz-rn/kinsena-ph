@@ -11,6 +11,7 @@ const limits: { label: string; values: [string, string, string] }[] = [
   { label: "Admin and staff users", values: ["Up to 5 users", "Up to 12 users", "Unlimited"] },
   { label: "Roles and permissions", values: ["Default roles (Admin, HR, Timekeeper)", "Custom roles and per-user overrides", "Custom roles and per-user overrides"] },
   { label: "Security and 2FA", values: ["Google Authenticator 2FA + encrypted API", "Google Authenticator 2FA + encrypted API", "Google Authenticator 2FA + encrypted API"] },
+  { label: "Domain", values: ["Included subdomain", "Custom domain of your choice", "Custom domain of your choice"] },
   { label: "Pay classes and schedules", values: ["Up to 2", "Unlimited", "Unlimited"] },
   { label: "History and activity logs", values: ["6 months", "24 months", "Unlimited"] },
 ];

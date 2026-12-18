@@ -50,11 +50,12 @@ export const plans: Plan[] = [
     extraLabel: "₱75 per extra employee",
     cta: "Book a demo",
     features: [
-      { label: "Employee records", detail: "7-step profile wizard, automatic employee numbers, masterlist, salary and statutory benefits." },
+      { label: "Employee records", detail: "6-step profile wizard, automatic employee numbers, masterlist, salary and statutory benefits." },
       { label: "Timekeeping", detail: "Biometric file upload, shifts, holiday and leave types, DTR, overtime, undertime, leave, offsets and manhours." },
       { label: "Regular payroll", detail: "Pay periods with a one-click year generator, payroll templates, editable BIR, SSS, PhilHealth and Pag-IBIG tables, batch computation, hold and release with reasons, approve and post." },
       { label: "Core reports", detail: "Payroll journal with Excel export, employee journal, department payslips, cash salary list and reconciliation." },
       { label: "Monthly government reports", detail: "Contribution summary, SSS, PhilHealth and Pag-IBIG reports, and BIR 1601-C." },
+      { label: "Included subdomain", detail: "Your own Kinsena subdomain for your team to sign in." },
     ],
   },
   {
@@ -75,6 +76,7 @@ export const plans: Plan[] = [
       { label: "Timekeeping automation", detail: "SL and VL policy templates, leave reconciliation and balances, mass shift assignment and policy copy." },
       { label: "Year-end compliance", detail: "SSS and Pag-IBIG loan remittances, individual remittance history, Alphalist schedules 1 and 2, batch BIR 2316 with signatures, and year-end closing." },
       { label: "HR and reporting tools", detail: "PAM and benefits approval queues, a list report builder, and custom roles with per-user overrides." },
+      { label: "Custom domain", detail: "Run Kinsena on a custom domain of your choice." },
     ],
   },
   {

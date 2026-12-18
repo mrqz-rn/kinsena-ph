@@ -35,8 +35,8 @@ const tabs: Tab[] = [
   },
   {
     id: "people", label: "Employees", title: "Employee records with an approval step",
-    body: "One profile holds assignment, pay, statutory numbers and documents. Salary changes and new benefits wait for approval before payroll uses them.",
-    points: ["A seven-step wizard with automatic employee numbers", "Salary and position history through personnel action memos", "Allowances, HMO, life insurance and statutory IDs in one place"],
+    body: "One profile holds assignment, pay and statutory numbers. Salary changes and new benefits wait for approval before payroll uses them.",
+    points: ["A six-step wizard with automatic employee numbers", "Salary and position history through personnel action memos", "Allowances, HMO, life insurance and statutory IDs in one place"],
     screen: screens.employee, screenName: "Employee profile", alt: "An employee profile with assignment, compensation and statutory registrations",
   },
   {
