@@ -28,7 +28,7 @@ export function LegalPage({ title, intro, sections }: { title: string; intro: Re
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-7xl px-5 pb-24 pt-14 md:px-8 md:pt-20">
+      <main id="main-content" className="mx-auto max-w-7xl px-5 pb-24 pt-14 md:px-8 md:pt-20">
         <header className="max-w-3xl">
           <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-strong">Legal</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>

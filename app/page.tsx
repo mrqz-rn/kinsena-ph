@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Closing, Footer } from "@/components/Closing";
 import { Faq } from "@/components/Faq";
 import { FeatureTabs } from "@/components/FeatureTabs";
@@ -9,12 +10,24 @@ import { Pricing } from "@/components/Pricing";
 import { Security } from "@/components/Security";
 import { Stats } from "@/components/Stats";
 import { Walkthrough } from "@/components/Walkthrough";
+import { homeJsonLd, serializeJsonLd } from "@/lib/schema";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    languages: { "en-PH": "/", "x-default": "/" },
+  },
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd()) }}
+      />
       <Nav />
-      <main>
+      <main id="main-content">
         <Hero />
         <Stats />
         <Walkthrough />

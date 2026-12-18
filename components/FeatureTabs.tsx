@@ -76,7 +76,7 @@ export function FeatureTabs() {
             role="tab"
             id={`${base}-tab-${t.id}`}
             aria-selected={current === i}
-            aria-controls={`${base}-panel`}
+            aria-controls={`${base}-panel-${t.id}`}
             tabIndex={current === i ? 0 : -1}
             onClick={() => setCurrent(i)}
             className={`relative shrink-0 snap-start rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors md:px-5 ${current === i ? "text-accent-ink" : "text-ink-soft hover:text-ink"}`}
@@ -89,28 +89,34 @@ export function FeatureTabs() {
         ))}
       </div>
 
-      <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${tab.id}`} className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-4">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={tab.id}
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <h3 className="text-2xl font-semibold tracking-tight">{tab.title}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">{tab.body}</p>
-              <ul className="mt-6 space-y-3">
-                {tab.points.map((p) => (
-                  <li key={p} className="flex gap-3 text-[15px] leading-snug text-ink">
-                    <Check size={18} weight="bold" className="mt-0.5 shrink-0 text-accent" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </AnimatePresence>
+          {tabs.map((t, i) => {
+            const active = current === i;
+            return (
+              <motion.div
+                key={t.id}
+                id={`${base}-panel-${t.id}`}
+                role="tabpanel"
+                aria-labelledby={`${base}-tab-${t.id}`}
+                hidden={!active}
+                initial={false}
+                animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                transition={{ duration: reduce ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <h3 className="text-2xl font-semibold tracking-tight">{t.title}</h3>
+                <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">{t.body}</p>
+                <ul className="mt-6 space-y-3">
+                  {t.points.map((p) => (
+                    <li key={p} className="flex gap-3 text-[15px] leading-snug text-ink">
+                      <Check size={18} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            );
+          })}
         </div>
         <div className="lg:col-span-8">
           <div className="overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface shadow-[0_40px_100px_-50px_oklch(0.35_0.06_200/0.5)]">

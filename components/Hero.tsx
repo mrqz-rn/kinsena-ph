@@ -13,11 +13,9 @@ export function Hero() {
         style={{ background: "radial-gradient(closest-side, oklch(0.9 0.07 172 / 0.6), oklch(0.93 0.05 200 / 0.3) 60%, transparent)" }}
       />
       <div className="relative mx-auto max-w-7xl px-5 pt-14 md:px-8 md:pt-20">
-        <Reveal>
-          <h1 className="max-w-[21ch] text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink md:text-6xl lg:text-[4.25rem]">
-            Philippine payroll, from biometric logs to BIR&nbsp;2316.
-          </h1>
-        </Reveal>
+        <h1 className="max-w-[21ch] text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink md:text-6xl lg:text-[4.25rem]">
+          Philippine payroll, from biometric logs to BIR&nbsp;2316.
+        </h1>
         <div className="mt-8 grid gap-7 md:mt-10 md:grid-cols-12 md:items-end">
           <Reveal delay={0.08} className="md:col-span-7">
             <p className="max-w-[48ch] text-[17px] leading-relaxed text-ink-soft md:text-lg">

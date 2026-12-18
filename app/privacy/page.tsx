@@ -1,10 +1,28 @@
 import type { Metadata } from "next";
 import { ContactEmail, LegalPage, type LegalSection } from "@/components/LegalPage";
+import { legalPageJsonLd, serializeJsonLd } from "@/lib/schema";
+import { site } from "@/lib/site";
+
+const description =
+  "How Kinsena collects, uses, protects and deletes personal information, under the Philippine Data Privacy Act of 2012.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Kinsena collects, uses, protects and deletes personal information, under the Philippine Data Privacy Act of 2012.",
+  description,
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_PH",
+    url: "/privacy",
+    title: `Privacy Policy | ${site.name}`,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Privacy Policy | ${site.name}`,
+    description,
+  },
 };
 
 const sections: LegalSection[] = [
@@ -267,15 +285,21 @@ const sections: LegalSection[] = [
 
 export default function PrivacyPage() {
   return (
-    <LegalPage
-      title="Privacy Policy"
-      intro={
-        <p>
-          This policy explains what personal information Kinsena handles, why, and what you can do about it. Questions and requests go to our Data Protection Officer at{" "}
-          <ContactEmail />.
-        </p>
-      }
-      sections={sections}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(legalPageJsonLd("Privacy Policy", "/privacy", description)) }}
+      />
+      <LegalPage
+        title="Privacy Policy"
+        intro={
+          <p>
+            This policy explains what personal information Kinsena handles, why, and what you can do about it. Questions and requests go to our Data Protection Officer at{" "}
+            <ContactEmail />.
+          </p>
+        }
+        sections={sections}
+      />
+    </>
   );
 }

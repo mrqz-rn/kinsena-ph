@@ -34,7 +34,10 @@ export function Stats() {
             <dt className="sr-only">{f.label}</dt>
             <dd>
               <p className="font-mono text-5xl font-medium tracking-tight text-ink tabular-nums md:text-6xl">
-                <Counter to={f.value} />
+                <span className="sr-only">{f.value}</span>
+                <span aria-hidden="true">
+                  <Counter to={f.value} />
+                </span>
               </p>
               <p className="mt-3 max-w-[22ch] text-[15px] leading-snug text-ink-soft">{f.label}</p>
             </dd>

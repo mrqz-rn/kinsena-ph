@@ -1,11 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactEmail, LegalPage, type LegalSection } from "@/components/LegalPage";
+import { legalPageJsonLd, serializeJsonLd } from "@/lib/schema";
+import { site } from "@/lib/site";
+
+const description =
+  "The terms for using Kinsena, the payroll and timekeeping service for Philippine businesses.";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms for using Kinsena, the payroll and timekeeping service for Philippine businesses.",
+  description,
   alternates: { canonical: "/terms" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_PH",
+    url: "/terms",
+    title: `Terms of Service | ${site.name}`,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Terms of Service | ${site.name}`,
+    description,
+  },
 };
 
 const sections: LegalSection[] = [
@@ -170,10 +188,16 @@ const sections: LegalSection[] = [
 
 export default function TermsPage() {
   return (
-    <LegalPage
-      title="Terms of Service"
-      intro={<p>These terms explain how your business may use Kinsena and what each of us is responsible for. Please read them with our Privacy Policy.</p>}
-      sections={sections}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(legalPageJsonLd("Terms of Service", "/terms", description)) }}
+      />
+      <LegalPage
+        title="Terms of Service"
+        intro={<p>These terms explain how your business may use Kinsena and what each of us is responsible for. Please read them with our Privacy Policy.</p>}
+        sections={sections}
+      />
+    </>
   );
 }

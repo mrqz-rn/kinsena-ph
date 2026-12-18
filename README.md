@@ -22,8 +22,9 @@ The site has its own repository (https://github.com/mrqz-rn/kinsena-ph), separat
 
    | Name | Value | Used for |
    |---|---|---|
-   | `NEXT_PUBLIC_SITE_URL` | `https://your-site-domain` (no trailing slash) | Social share card links, `sitemap.xml`, `robots.txt` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://your-site-domain` (no trailing slash) | Canonical links, social share card links, `sitemap.xml`, `robots.txt` |
    | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional. Defaults to `contact@kinsenaph.com` | Where clients reach us: "Book a demo" opens an email to it, and the footer, privacy policy and terms show it. |
+   | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional | Google Search Console verification meta tag (`google-site-verification`). |
 
 4. **Deploy.** These values are built into the page: after changing one, redeploy.
 
