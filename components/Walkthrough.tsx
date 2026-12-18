@@ -16,7 +16,7 @@ const steps: Step[] = [
   },
   {
     icon: ListChecks, title: "Review each person's time",
-    body: "Daily time records with lates, undertime and night hours, plus overtime, leave, offsets and official business on the same screen.",
+    body: "Daily time records with lates, undertime and night differential, plus overtime, leave, offsets and official business on the same screen.",
     screen: screens.timekeeping, screenName: "Employee timekeeping", alt: "Daily time record for a night-shift employee",
   },
   {

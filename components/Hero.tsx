@@ -19,7 +19,7 @@ export function Hero() {
         <div className="mt-8 grid gap-7 md:mt-10 md:grid-cols-12 md:items-end">
           <Reveal delay={0.08} className="md:col-span-7">
             <p className="max-w-[48ch] text-[17px] leading-relaxed text-ink-soft md:text-lg">
-              Timekeeping, semi-monthly payroll, 13th month, last pay and government reports in one web app for HR and payroll officers.
+              Payroll software and timekeeping system for Philippine HR teams. Run semi-monthly payroll, 13th month, last pay and government reports in one web app.
             </p>
           </Reveal>
           <Reveal delay={0.14} className="md:col-span-5">

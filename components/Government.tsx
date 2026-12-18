@@ -10,7 +10,7 @@ const groups = [
   {
     title: "At year end",
     icon: FileText,
-    items: ["Alphalist, schedules 1 and 2", "BIR 2316 on the official form, with signatures", "13th month and leave conversion", "Year-end closing"],
+    items: ["Alphalist, schedules 1 and 2", "BIR Form 2316 on the official form, with signatures", "13th month and leave conversion", "Year-end closing"],
   },
 ];
 

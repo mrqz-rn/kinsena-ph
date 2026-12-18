@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Kinsena: Philippine payroll, timekeeping and BIR reports";
+export const alt = "Kinsena: Philippine payroll software, timekeeping & BIR 2316";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

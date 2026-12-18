@@ -12,23 +12,26 @@ npm run build    # production build, also type-checks
 npm run lint
 ```
 
-## Deploy on Vercel
+## Deploy on Render
 
 The site has its own repository (https://github.com/mrqz-rn/kinsena-ph), separate from the app.
 
-1. In Vercel, **Add New, Project**, and import `kinsena-ph`.
-2. **Root Directory:** leave it as the repository root. Framework Preset: Next.js (detected). Build command and output: leave the defaults.
-3. **Environment Variables** (Production, and Preview if you use it):
+1. In Render, create a **Web Service** (Node) from `kinsena-ph` with:
+   - **Build Command:** `npm ci && npm run build`
+   - **Start Command:** `npm run start`
+2. In **Environment**, set:
 
    | Name | Value | Used for |
    |---|---|---|
-   | `NEXT_PUBLIC_SITE_URL` | `https://your-site-domain` (no trailing slash) | Canonical links, social share card links, `sitemap.xml`, `robots.txt` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://kinsena-ph.com` (no trailing slash) | Canonical links, social share cards, `sitemap.xml`, `robots.txt` |
    | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional. Defaults to `contact@kinsenaph.com` | Where clients reach us: "Book a demo" opens an email to it, and the footer, privacy policy and terms show it. |
    | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional | Google Search Console verification meta tag (`google-site-verification`). |
 
-4. **Deploy.** These values are built into the page: after changing one, redeploy.
-
-To use your own domain, add it under the project's **Settings, Domains**, then set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
+3. Under **Settings -> Custom Domains**, attach `kinsena-ph.com` (and `www.kinsena-ph.com`, which permanently redirects to the apex domain). The default `*.onrender.com` URL automatically sends `X-Robots-Tag: noindex, nofollow` so Google only indexes your custom domain.
+4. **Index in Google Search Console:**
+   - Add `https://kinsena-ph.com` as a property, copy the HTML tag verification token into `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, and click **Verify**.
+   - Go to **Sitemaps** and submit `https://kinsena-ph.com/sitemap.xml`.
+   - Use **URL Inspection** on `https://kinsena-ph.com` and click **Request Indexing**.
 
 ## What is where
 

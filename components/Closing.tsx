@@ -39,7 +39,7 @@ export function Footer() {
           <Image src="/brand/kinsena-mark-512.png" alt="" width={28} height={28} className="rounded-[7px]" />
           <div>
             <p className="font-semibold text-navy">Kinsena</p>
-            <p className="text-[13.5px] text-ink-faint">Payroll, timekeeping and government reports</p>
+            <p className="text-[13.5px] text-ink-faint">Philippine payroll software, timekeeping and government reports</p>
           </div>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-3 text-[14.5px] text-ink-soft">

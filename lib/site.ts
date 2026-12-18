@@ -1,6 +1,6 @@
 /**
- * Site settings, read from environment variables at build time (set them in Vercel,
- * Project Settings, Environment Variables, then redeploy).
+ * Site settings, read from environment variables at build time (set them in Render,
+ * Service -> Environment, then trigger a redeploy).
  *
  *  NEXT_PUBLIC_SITE_URL                  this site's public address, for canonical links, social cards and the sitemap
  *  NEXT_PUBLIC_CONTACT_EMAIL             where clients reach us ("Book a demo", footer, privacy and terms); default contact@kinsenaph.com
@@ -10,9 +10,9 @@ const trim = (v: string | undefined) => (v ?? "").trim().replace(/\/+$/, "");
 
 export const site = {
   name: "Kinsena",
-  title: "Kinsena: Philippine payroll, timekeeping and BIR reports",
+  title: "Kinsena: Philippine payroll software, timekeeping & BIR 2316",
   description:
-    "Timekeeping, semi-monthly payroll, 13th month, last pay and government reports in one web app for Philippine HR and payroll teams.",
+    "Philippine payroll software and timekeeping system. Run biometric DTR, semi-monthly payroll, 13th month, last pay, SSS, PhilHealth, Pag-IBIG and BIR 2316.",
   keywords: [
     "Philippine payroll software",
     "payroll system Philippines",
