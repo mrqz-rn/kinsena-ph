@@ -62,7 +62,6 @@ export function PricingPlans() {
               </div>
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-accent-ink">
-                  <Sparkle size={13} weight="fill" aria-hidden />
                   {promo.label}
                 </span>
                 <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-white md:text-2xl">
